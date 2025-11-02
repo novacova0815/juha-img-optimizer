@@ -1,16 +1,33 @@
-export enum TextPosition {
-  Top = 'top',
-  Center = 'center',
-  Bottom = 'bottom',
+export enum AppStatus {
+  IDLE = 'IDLE',
+  CONFIGURING = 'CONFIGURING',
+  PROCESSING = 'PROCESSING',
+  DONE = 'DONE',
 }
 
-export interface ColorOption {
-  name: string;
-  hex: string;
+export enum ImageType {
+  MAIN = 'main',
+  ADDITIONAL = 'additional',
+  THUMBNAIL = 'thumbnail',
 }
 
-export type DownloadFormat = 'webp' | 'png' | 'jpeg';
-export type DownloadSize = 400 | 800 | 1200;
+export type AspectRatio = 'none' | '1:1' | '3:2' | '16:9' | '4:3';
 
-// Fix: Add the missing 'Theme' type definition.
-export type Theme = 'light' | 'dark';
+export interface ImageToProcess {
+  id: string;
+  file: File;
+  previewUrl: string;
+  settings: {
+    individualName: string;
+    type: ImageType;
+  };
+}
+
+export interface OptimizedImage {
+  id: string;
+  blob: Blob;
+  previewUrl: string;
+  fileName: string;
+  originalSize: number;
+  optimizedSize: number;
+}
